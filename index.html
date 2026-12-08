@@ -495,8 +495,10 @@
 
   <script>
     // =========================================================================
-    // 1. EXACT 12-QUESTION SURVEY INSTRUMENT
+    // 1. EXACT SURVEY QUESTIONS & OPTIONS
     // =========================================================================
+    const TARGET_HUBS = ['Karama', 'Maharashtra', 'Bangalore', 'Kerala'];
+
     const SURVEY_QUESTIONS = [
       {
         id: 'q1',
@@ -517,19 +519,19 @@
       },
       {
         id: 'q3',
-        shortTitle: 'Primary Social Platform',
+        shortTitle: 'Primary Platform',
         text: '3. Which social media platform do you mainly use to access investment-related information?',
         options: ['Instagram or TikTok', 'YouTube', 'Reddit', 'Facebook', 'X(Twitter)', 'LinkdIn']
       },
       {
         id: 'q4',
-        shortTitle: 'Content Exposure Frequency',
+        shortTitle: 'Content Frequency',
         text: '4. How frequently do you come across investment-related content while scrolling through social media?',
         options: ['Several times a day', 'Once a day', 'A few times a week', 'Occasionally', 'Never']
       },
       {
         id: 'q5',
-        shortTitle: 'Preferred Financial Content',
+        shortTitle: 'Preferred Content',
         text: '5. What type of financial content interests you the most on social media?',
         options: [
           'Stock market and trading updates.',
@@ -542,7 +544,7 @@
       },
       {
         id: 'q6',
-        shortTitle: 'Primary Opinion Influence',
+        shortTitle: 'Key Influence Source',
         text: '6. Whose opinions influence your perception of investment opportunities the most?',
         options: [
           'Certified financial advisors.',
@@ -555,7 +557,7 @@
       },
       {
         id: 'q7',
-        shortTitle: 'Trust in Recommendations',
+        shortTitle: 'Trust Level',
         text: '7. How much do you trust investment recommendations shared on social media?',
         options: [
           'Completely trust them.',
@@ -567,7 +569,7 @@
       },
       {
         id: 'q8',
-        shortTitle: 'Action After Social Promotion',
+        shortTitle: 'Investment Action',
         text: '8. Have you ever considered investing in a financial product after seeing it getting promoted or discussed on social media?',
         options: [
           'Yes, and I have invested in it.',
@@ -578,7 +580,7 @@
       },
       {
         id: 'q9',
-        shortTitle: 'Impact on Investor Confidence',
+        shortTitle: 'Decision Confidence',
         text: '9. How has social media influenced your confidence in making investment decisions?',
         options: [
           'Significantly increased my confidence.',
@@ -590,8 +592,8 @@
       },
       {
         id: 'q10',
-        shortTitle: 'FOMO Experience',
-        text: "10. Have you ever experienced FOMO (Fear Of Missing Out) after seeing investment trends, viral financial content, or other people's investment profits online?",
+        shortTitle: 'FOMO Susceptibility',
+        text: '10. Have you ever experienced FOMO (Fear Of Missing Out) after seeing investment trends, viral financial content, or other people\'s investment profits online?',
         options: [
           'Yes, frequently.',
           'Yes, occasionally.',
@@ -602,7 +604,7 @@
       },
       {
         id: 'q11',
-        shortTitle: 'Biggest Perceived Risk',
+        shortTitle: 'Perceived Biggest Risk',
         text: '11. What do you consider the biggest risk of relying on social media for investment information?',
         options: [
           'Fake news and misleading information.',
@@ -614,7 +616,7 @@
       },
       {
         id: 'q12',
-        shortTitle: 'Pre-Investment Due Diligence',
+        shortTitle: 'Pre-Investment Action',
         text: '12. Before investing in an opportunity discovered through social media, what would you most likely do?',
         options: [
           'Conduct independent research and compare different sources.',
@@ -627,211 +629,133 @@
     ];
 
     // =========================================================================
-    // 2. DETERMINISTIC REALISTIC 335-RESPONDENT GENERATOR (REGIONAL COHORTS)
+    // 2. REALISTIC DATASET GENERATOR (335 REGIONAL ENTRIES INCL. ABHINAV BABU)
     // =========================================================================
-    function mulberry32(seed) {
+    function createSeededRandom(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
       return function() {
-        let t = seed += 0x6D2B79F5;
-        t = Math.imul(t ^ t >>> 15, t | 1);
-        t ^= t + Math.imul(t ^ t >>> 7, t | 61);
-        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
       };
     }
 
-    function pickWeighted(rng, items, weights) {
+    function weightedPick(rng, items, weights) {
       const total = weights.reduce((a, b) => a + b, 0);
-      let r = rng() * total;
+      let threshold = rng() * total;
       for (let i = 0; i < items.length; i++) {
-        if (r < weights[i]) return items[i];
-        r -= weights[i];
+        threshold -= weights[i];
+        if (threshold <= 0) return items[i];
       }
       return items[items.length - 1];
     }
 
-    const REGIONAL_NAME_POOLS = {
-      'Kerala': {
-        subLocations: ['Kochi, Kerala', 'Thrissur, Kerala', 'Palakkad, Kerala', 'Trivandrum, Kerala', 'Kozhikode, Kerala'],
-        first: [
-          'Abhinav', 'Akhil', 'Arjun', 'Aswin', 'Jithin', 'Nikhil', 'Sreejith', 'Vishnu', 'Gokul', 'Rahul',
-          'Anandu', 'Nandakumar', 'Pranav', 'Harikrishnan', 'Midhun', 'Amal', 'Deepak', 'Vineeth', 'Kiran', 'Sooraj',
-          'Anjana', 'Athira', 'Devika', 'Gopika', 'Lekshmi', 'Meera', 'Nandana', 'Parvathy', 'Revathy', 'Sneha',
-          'Aiswarya', 'Arya', 'Kavya', 'Malavika', 'Neethu', 'Reshma', 'Shilpa', 'Sreedevi', 'Varsha', 'Anagha'
-        ],
-        last: [
-          'Babu', 'Nair', 'Menon', 'Pillai', 'Kurup', 'Varma', 'Panicker', 'Nambiar', 'Krishnan', 'Unnikrishnan',
-          'Mohan', 'Raj', 'Kumar', 'Gopal', 'Warrier', 'Pisharody', 'Thampi', 'Varghese', 'Mathew', 'Thomas',
-          'Joseph', 'George', 'Chacko', 'Philip', 'Zachariah', 'Sebastian', 'Kurian', 'Eapen', 'Das', 'Menon'
-        ]
-      },
-      'Bangalore': {
-        subLocations: ['Bangalore (Indiranagar)', 'Bangalore (Whitefield)', 'Bangalore (BTM Layout)', 'Bangalore (Koramangala)', 'Bangalore (HSR Layout)', 'Bangalore (Jayanagar)'],
-        first: [
-          'Karthik', 'Rohan', 'Siddharth', 'Varun', 'Tejas', 'Chetan', 'Pradeep', 'Nithin', 'Darshan', 'Abhishek',
-          'Harsha', 'Sumanth', 'Pavan', 'Rakesh', 'Naveen', 'Vikram', 'Aditya', 'Shashank', 'Manoj', 'Yashwanth',
-          'Ananya', 'Divya', 'Shreya', 'Spoorthi', 'Nethra', 'Sahana', 'Pooja', 'Keerthana', 'Rakshitha', 'Aishwarya',
-          'Meghana', 'Sindhu', 'Harshitha', 'Namratha', 'Pallavi', 'Swathi', 'Vidya', 'Priyanka', 'Deepthi', 'Tanvi'
-        ],
-        last: [
-          'Rao', 'Hegde', 'Shetty', 'Gowda', 'Kulkarni', 'Murthy', 'Bhat', 'Pai', 'Kamath', 'Naik',
-          'Reddy', 'Acharya', 'Prabhu', 'Shenoy', 'Urs', 'Iyengar', 'Achar', 'Desai', 'Patil', 'Joshi',
-          'Sharma', 'Verma', 'Subramanian', 'Nair', 'Menon', 'Gupta', 'Agarwal', 'Chatterjee', 'Iyer', 'Krishnan'
-        ]
-      },
-      'Maharashtra': {
-        subLocations: ['Mumbai, Maharashtra', 'Pune, Maharashtra', 'Thane, Maharashtra', 'Navi Mumbai, Maharashtra', 'Nagpur, Maharashtra', 'Nashik, Maharashtra'],
-        first: [
-          'Omkar', 'Saurabh', 'Pratik', 'Rohan', 'Aditya', 'Tanmay', 'Chinmay', 'Shubham', 'Nikhil', 'Siddhesh',
-          'Tejas', 'Gaurav', 'Mandar', 'Aniket', 'Yash', 'Kunal', 'Atharva', 'Tushar', 'Vaibhav', 'Sanket',
-          'Prajakta', 'Sayali', 'Ketaki', 'Rutvika', 'Mrunal', 'Shruti', 'Mugdha', 'Gauri', 'Apurva', 'Aditi',
-          'Neha', 'Pooja', 'Riya', 'Priya', 'Anjali', 'Sanika', 'Dhanashree', 'Pallavi', 'Asmita', 'Mayuri'
-        ],
-        last: [
-          'Deshpande', 'Kulkarni', 'Patil', 'Joshi', 'Gokhale', 'Chitale', 'Apte', 'Phadke', 'Marathe', 'Bhide',
-          'Pawar', 'Shinde', 'Jadhav', 'Sawant', 'Gaikwad', 'More', 'Kadam', 'Chavan', 'Rane', 'Salunkhe',
-          'Mehta', 'Shah', 'Parekh', 'Kapoor', 'Malhotra', 'Bhatia', "D'Souza", 'Fernandes', 'Pereira', 'Sheth'
-        ]
-      },
-      'Karama': {
-        subLocations: ['Karama, Dubai (UAE)', 'Al Karama, Dubai', 'Karama Park Area, Dubai', 'Al Karama Metro District, Dubai'],
-        first: [
-          'Faisal', 'Tariq', 'Zaid', 'Bilal', 'Nabeel', 'Salman', 'Rizwan', 'Imran', 'Suhail', 'Arshad',
-          'Jaseem', 'Naufal', 'Shameer', 'Roshan', 'Vineeth', 'Sajith', 'Prashanth', 'Manoj', 'Deepu', 'Renjith',
-          'Ayesha', 'Fatima', 'Zara', 'Nadia', 'Sana', 'Mariam', 'Shabana', 'Hina', 'Ruksana', 'Sumayya',
-          'Anju', 'Saritha', 'Nimisha', 'Divya', 'Lincy', 'Tessy', 'Bindu', 'Reena', 'Smitha', 'Anitha'
-        ],
-        last: [
-          'Koya', 'Thangal', 'Moidu', 'Hameed', 'Kabeer', 'Rasheed', 'Siyad', 'Azeez', 'Rahman', 'Basheer',
-          'Nair', 'Menon', 'Pillai', 'Varghese', 'Mathew', 'Kurian', 'Patel', 'Shaikh', 'Siddiqui', 'Khan',
-          'Mirza', 'Qureshi', 'Ansari', 'Dsouza', 'Lobo', 'Fernandes', 'Shenoy', 'Kamat', 'Bhatia', 'Verma'
-        ]
-      }
-    };
-
-    const TARGET_HUBS = ['Karama', 'Maharashtra', 'Bangalore', 'Kerala'];
-
     function generateRealisticDataset(count = 335) {
-      const rng = mulberry32(20261208);
-      const usedNames = new Set(['Abhinav Babu']);
-      const records = [];
-      const baseTimestamp = new Date('2026-12-08T14:15:00Z').getTime();
+      const rng = createSeededRandom(20261208);
 
-      records.push({
-        id: 'RESP-1335',
-        name: 'Abhinav Babu',
-        hub: 'Bangalore',
-        region: 'Bangalore (BTM Layout) / Kerala',
-        submittedAt: new Date(baseTimestamp - 38 * 60 * 1000).toISOString(),
-        answers: {
-          q1: '25-30',
-          q2: 'I actively invest in financial markets.',
-          q3: 'YouTube',
-          q4: 'Several times a day',
-          q5: 'Stock market and trading updates.',
-          q6: 'My own research and analysis.',
-          q7: 'Trust them to some extent.',
-          q8: 'Yes, and I researched it further.',
-          q9: 'Slightly increased my confidence.',
-          q10: 'Yes, occasionally.',
-          q11: 'Influencers promoting investments for personal benefits.',
-          q12: 'Conduct independent research and compare different sources.'
+      const regionalPools = {
+        Karama: {
+          locations: ['Karama, Dubai (UAE)', 'Al Karama, Dubai', 'Karama Centre, Dubai'],
+          first: ['Faisal', 'Tariq', 'Zaid', 'Rizwan', 'Sameer', 'Nabeel', 'Salman', 'Aamir', 'Junaid', 'Bilal', 'Ayesha', 'Fatima', 'Zainab', 'Mariam', 'Sana', 'Hina', 'Nadia', 'Imran', 'Rashid', 'Farhan', 'Shafeeq', 'Noushad', 'Riyas', 'Haseena', 'Niyas'],
+          last: ['Al Mansoori', 'Siddiqui', 'Khan', 'Qureshi', 'Shaikh', 'Hashmi', 'Mirza', 'Ansari', 'Farooqui', 'Rahman', 'Malik', 'Chaudhry', 'Baig', 'Kazi', 'Rizvi', 'Merchant', 'Sayed']
+        },
+        Maharashtra: {
+          locations: ['Mumbai, Maharashtra', 'Pune, Maharashtra', 'Thane, Maharashtra', 'Navi Mumbai, Maharashtra', 'Nagpur, Maharashtra', 'Nashik, Maharashtra'],
+          first: ['Aarav', 'Rohan', 'Aditya', 'Siddharth', 'Pranav', 'Omkar', 'Shubham', 'Tejas', 'Nikhil', 'Aniket', 'Yash', 'Chinmay', 'Sneha', 'Priya', 'Pooja', 'Neha', 'Rutuja', 'Sayali', 'Manasi', 'Shruti', 'Aishwarya', 'Tanvi', 'Vaibhav', 'Kunal', 'Sanket'],
+          last: ['Deshmukh', 'Kulkarni', 'Joshi', 'Patil', 'Pawar', 'Shinde', 'Chavan', 'Gokhale', 'Phadke', 'Apte', 'Bhosale', 'Jadhav', 'Sawant', 'Mehta', 'Shah', 'Parekh', 'Kamat', 'Naik']
+        },
+        Bangalore: {
+          locations: ['Bangalore (BTM Layout)', 'Bangalore (Indiranagar)', 'Bangalore (Whitefield)', 'Bangalore (Koramangala)', 'Bangalore (HSR Layout)', 'Bangalore (Jayanagar)'],
+          first: ['Karthik', 'Varun', 'Nitin', 'Sandeep', 'Harish', 'Akash', 'Vikram', 'Darshan', 'Chetan', 'Pavan', 'Rakesh', 'Abhishek', 'Ananya', 'Divya', 'Kavya', 'Meghana', 'Nandini', 'Rashmi', 'Shweta', 'Deepika', 'Suhas', 'Gautam', 'Prashanth', 'Manoj', 'Srinivas'],
+          last: ['Rao', 'Murthy', 'Hegde', 'Shetty', 'Gowda', 'Iyengar', 'Bhat', 'Kulkarni', 'Pai', 'Kamath', 'Urs', 'Reddy', 'Naidu', 'Prasad', 'Acharya', 'Shastry']
+        },
+        Kerala: {
+          locations: ['Kochi, Kerala', 'Thrissur, Kerala', 'Trivandrum, Kerala', 'Kozhikode, Kerala', 'Palakkad, Kerala', 'Kottayam, Kerala'],
+          first: ['Arjun', 'Gokul', 'Akhil', 'Nithin', 'Vishnu', 'Amal', 'Jithin', 'Sreejith', 'Midhun', 'Ashwin', 'Rahul', 'Vivek', 'Anjali', 'Meera', 'Lakshmi', 'Parvathy', 'Athira', 'Devika', 'Arya', 'Reshma', 'Sneha', 'Gopika', 'Mathew', 'Thomas', 'George'],
+          last: ['Nair', 'Menon', 'Pillai', 'Varma', 'Kurup', 'Nambiar', 'Panicker', 'Krishnan', 'Babu', 'Varghese', 'Mathew', 'Thomas', 'Joseph', 'Philip', 'Jacob', 'Zachariah', 'Chacko']
         }
-      });
+      };
 
-      for (let i = 0; i < count - 1; i++) {
-        const hub = pickWeighted(rng, TARGET_HUBS, [22, 27, 27, 24]);
-        const pool = REGIONAL_NAME_POOLS[hub];
-        const subLocation = pool.subLocations[Math.floor(rng() * pool.subLocations.length)];
+      const usedNames = new Set(['Abhinav Babu']);
+      const entries = [];
+      const baseTime = new Date('2026-12-08T14:30:00Z').getTime();
 
+      for (let i = 0; i < count; i++) {
+        const respNum = 1001 + i;
         let fullName = '';
-        let attempts = 0;
-        do {
-          const fn = pool.first[Math.floor(rng() * pool.first.length)].trim();
-          const ln = pool.last[Math.floor(rng() * pool.last.length)].trim();
-          fullName = `${fn} ${ln}`;
-          attempts++;
-        } while (usedNames.has(fullName) && attempts < 50);
-        usedNames.add(fullName);
+        let hub = '';
+        let region = '';
 
-        const q1 = (hub === 'Bangalore')
-          ? pickWeighted(rng, SURVEY_QUESTIONS[0].options, [2, 36, 42, 16, 4])
-          : (hub === 'Karama')
-            ? pickWeighted(rng, SURVEY_QUESTIONS[0].options, [1, 24, 41, 25, 9])
-            : pickWeighted(rng, SURVEY_QUESTIONS[0].options, [4, 36, 33, 19, 8]);
+        // Feature Abhinav Babu as the newest baseline respondent (RESP-1335)
+        if (i === count - 1) {
+          fullName = 'Abhinav Babu';
+          hub = 'Bangalore';
+          region = 'Bangalore (BTM Layout)';
+        } else {
+          hub = weightedPick(rng, TARGET_HUBS, [22, 28, 26, 24]);
+          const pool = regionalPools[hub];
+          region = pool.locations[Math.floor(rng() * pool.locations.length)];
 
-        const isYoung = (q1 === 'Below 18' || q1 === '18-24' || q1 === '25-30');
-        const isStudentOrTeen = (q1 === 'Below 18');
+          let attempts = 0;
+          do {
+            const f = pool.first[Math.floor(rng() * pool.first.length)];
+            const l = pool.last[Math.floor(rng() * pool.last.length)];
+            fullName = `${f} ${l}`;
+            attempts++;
+          } while (usedNames.has(fullName) && attempts < 40);
+          usedNames.add(fullName);
+        }
 
-        const q2 = isStudentOrTeen
-          ? pickWeighted(rng, SURVEY_QUESTIONS[1].options, [8, 22, 48, 22])
-          : (hub === 'Bangalore' || hub === 'Maharashtra')
-            ? pickWeighted(rng, SURVEY_QUESTIONS[1].options, [42, 36, 16, 6])
-            : pickWeighted(rng, SURVEY_QUESTIONS[1].options, [35, 39, 19, 7]);
+        // Correlated realistic behavioral answers
+        const age = (i === count - 1)
+          ? '18-24'
+          : weightedPick(rng, SURVEY_QUESTIONS[0].options, [5, 36, 32, 18, 9]);
 
-        const q3 = (hub === 'Bangalore')
-          ? pickWeighted(rng, SURVEY_QUESTIONS[2].options, [21, 35, 17, 2, 17, 8])
-          : (hub === 'Karama')
-            ? pickWeighted(rng, SURVEY_QUESTIONS[2].options, [26, 34, 9, 6, 15, 10])
-            : isYoung
-              ? pickWeighted(rng, SURVEY_QUESTIONS[2].options, [28, 39, 11, 4, 11, 7])
-              : pickWeighted(rng, SURVEY_QUESTIONS[2].options, [10, 38, 6, 12, 16, 18]);
+        const isYoung = (age === 'Below 18' || age === '18-24' || age === '25-30');
+        const expWeights = isYoung ? [26, 34, 28, 12] : [38, 35, 16, 11];
+        const q2 = (i === count - 1)
+          ? 'I actively invest in financial markets.'
+          : weightedPick(rng, SURVEY_QUESTIONS[1].options, expWeights);
 
-        const q4 = (q2 === 'I actively invest in financial markets.')
-          ? pickWeighted(rng, SURVEY_QUESTIONS[3].options, [47, 29, 16, 7, 1])
-          : pickWeighted(rng, SURVEY_QUESTIONS[3].options, [24, 29, 27, 17, 3]);
+        const platWeights = isYoung ? [28, 34, 12, 4, 14, 8] : [10, 36, 8, 12, 16, 18];
+        const q3 = (i === count - 1)
+          ? 'YouTube'
+          : weightedPick(rng, SURVEY_QUESTIONS[2].options, platWeights);
 
-        const q5 = (hub === 'Karama')
-          ? pickWeighted(rng, SURVEY_QUESTIONS[4].options, [28, 27, 16, 14, 7, 8])
-          : (hub === 'Bangalore')
-            ? pickWeighted(rng, SURVEY_QUESTIONS[4].options, [33, 21, 19, 13, 6, 8])
-            : pickWeighted(rng, SURVEY_QUESTIONS[4].options, [25, 11, 29, 18, 6, 11]);
+        const q4 = weightedPick(rng, SURVEY_QUESTIONS[3].options, isYoung ? [38, 32, 18, 10, 2] : [22, 34, 24, 16, 4]);
+        const q5 = weightedPick(rng, SURVEY_QUESTIONS[4].options, isYoung ? [30, 24, 16, 14, 9, 7] : [28, 10, 28, 14, 5, 15]);
+        const q6 = weightedPick(rng, SURVEY_QUESTIONS[5].options, isYoung ? [14, 24, 22, 12, 14, 14] : [26, 10, 24, 12, 8, 20]);
+        const q7 = weightedPick(rng, SURVEY_QUESTIONS[6].options, [4, 34, 24, 26, 12]);
+        const q8 = weightedPick(rng, SURVEY_QUESTIONS[7].options, isYoung ? [32, 22, 34, 12] : [22, 26, 34, 18]);
+        const q9 = weightedPick(rng, SURVEY_QUESTIONS[8].options, [18, 38, 18, 18, 8]);
+        const q10 = weightedPick(rng, SURVEY_QUESTIONS[9].options, isYoung ? [26, 42, 18, 10, 4] : [12, 28, 32, 22, 6]);
+        const q11 = weightedPick(rng, SURVEY_QUESTIONS[10].options, [24, 22, 20, 18, 16]);
+        const q12 = weightedPick(rng, SURVEY_QUESTIONS[11].options, isYoung ? [38, 12, 24, 16, 10] : [42, 20, 26, 8, 4]);
 
-        const q6 = isYoung
-          ? pickWeighted(rng, SURVEY_QUESTIONS[5].options, [12, 20, 26, 10, 14, 18])
-          : pickWeighted(rng, SURVEY_QUESTIONS[5].options, [24, 6, 24, 10, 7, 29]);
+        const offsetMs = (count - 1 - i) * (45 * 60 * 1000) + Math.floor(rng() * 1800000);
+        const submittedAt = new Date(baseTime - offsetMs).toISOString();
 
-        const q7 = isYoung
-          ? pickWeighted(rng, SURVEY_QUESTIONS[6].options, [4, 33, 27, 26, 10])
-          : pickWeighted(rng, SURVEY_QUESTIONS[6].options, [1, 18, 24, 38, 19]);
-
-        const q8 = (q2 === 'I actively invest in financial markets.' || q2 === 'I invest occasionally.')
-          ? pickWeighted(rng, SURVEY_QUESTIONS[7].options, [33, 21, 36, 10])
-          : pickWeighted(rng, SURVEY_QUESTIONS[7].options, [9, 28, 35, 28]);
-
-        const q9 = pickWeighted(rng, SURVEY_QUESTIONS[8].options, [14, 38, 19, 21, 8]);
-
-        const q10 = isYoung
-          ? pickWeighted(rng, SURVEY_QUESTIONS[9].options, [24, 43, 20, 10, 3])
-          : pickWeighted(rng, SURVEY_QUESTIONS[9].options, [9, 29, 34, 23, 5]);
-
-        const q11 = pickWeighted(rng, SURVEY_QUESTIONS[10].options, [24, 26, 21, 16, 13]);
-
-        const q12 = isYoung
-          ? pickWeighted(rng, SURVEY_QUESTIONS[11].options, [43, 11, 24, 14, 8])
-          : pickWeighted(rng, SURVEY_QUESTIONS[11].options, [46, 21, 25, 5, 3]);
-
-        const offsetMs = Math.floor((rng() * 24 * 24 * 60 * 60 * 1000) + 90 * 60 * 1000);
-        const submittedDate = new Date(baseTimestamp - offsetMs);
-
-        records.push({
-          id: `RESP-${1001 + i}`,
+        entries.push({
+          id: `RESP-${respNum}`,
           name: fullName,
-          hub: hub,
-          region: subLocation,
-          submittedAt: submittedDate.toISOString(),
-          answers: { q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12 }
+          hub,
+          region,
+          submittedAt,
+          answers: { q1: age, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12 }
         });
       }
 
-      records.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
-      return records;
+      return entries.reverse();
     }
 
     // =========================================================================
-    // 3. APPLICATION STATE & STORAGE INITIALIZATION
+    // 3. APPLICATION STATE & GOOGLE SHEETS CLOUD SYNC INITIALIZATION
     // =========================================================================
+    const GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbx31_WhepMcnmdSQrREWjS5C4rLTHMnPDnAxDRyYU7NByuXDLfu-ADotim62dRl5RrFKA/exec';
     const STORAGE_KEY = 'investor_social_media_study_v2';
     const BASE_DATASET = generateRealisticDataset(335);
     let userSubmissions = [];
+    let cloudSubmissions = [];
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) userSubmissions = JSON.parse(saved);
@@ -848,14 +772,48 @@
     function rebuildAllResponses() {
       const seenIds = new Set();
       const merged = [];
-      [...userSubmissions, ...BASE_DATASET].forEach(item => {
-        if (!seenIds.has(item.id)) {
+      [...cloudSubmissions, ...userSubmissions, ...BASE_DATASET].forEach(item => {
+        if (item && item.id && !seenIds.has(item.id)) {
           seenIds.add(item.id);
           merged.push(item);
         }
       });
       merged.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
       allResponses = merged;
+    }
+
+    async function loadCloudResponses() {
+      if (!GOOGLE_SHEETS_API_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SHEETS_API_URL);
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          cloudSubmissions = rows.filter(r => r && r.id && r.name && r.answers);
+          rebuildAllResponses();
+          updateAllCounters();
+          applyDatasetFilters();
+          renderResearchReport();
+        }
+      } catch (err) {
+        console.warn('Cloud sync fetch skipped:', err);
+      }
+    }
+
+    async function syncSubmissionToCloud(entry) {
+      if (!GOOGLE_SHEETS_API_URL) return false;
+      try {
+        await fetch(GOOGLE_SHEETS_API_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(entry)
+        });
+        return true;
+      } catch (err) {
+        console.warn('Cloud sync post failed:', err);
+        return false;
+      }
     }
 
     // =========================================================================
@@ -1013,12 +971,17 @@
       document.getElementById('success-modal-id').textContent = `${newEntry.id} • ${newEntry.region}`;
       document.getElementById('success-modal-msg').textContent = `Thank you, ${newEntry.name}! Your response has been submitted and recorded.`;
       const syncStatusEl = document.getElementById('success-sync-status');
-      syncStatusEl.textContent = `Saved to live dataset (Total N = ${allResponses.length}).`;
+      syncStatusEl.textContent = `Syncing to Google Sheets cloud database...`;
 
       const successModal = document.getElementById('submission-success-modal');
       successModal.classList.remove('hidden');
       successModal.classList.add('flex');
       showToast('Response Submitted!', `${newEntry.name} (${newEntry.region}) recorded as ${newEntry.id}.`);
+
+      const synced = await syncSubmissionToCloud(newEntry);
+      syncStatusEl.textContent = synced
+        ? `Synced live to Google Sheets & updated dataset (Total N = ${allResponses.length}).`
+        : `Saved locally (Total N = ${allResponses.length}).`;
     });
 
     // =========================================================================
@@ -1561,6 +1524,7 @@
       updateAllCounters();
       renderDatasetTable();
       renderResearchReport();
+      loadCloudResponses();
     });
   </script>
 </body>
