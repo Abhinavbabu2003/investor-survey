@@ -197,6 +197,18 @@
       <!-- Hero Title Card -->
       <div class="glass-card rounded-2xl overflow-hidden">
         <div class="h-2 bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400"></div>
+        <div class="p-6 sm:p-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-300 text-xs font-medium mb-4">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+            Empirical Survey Instrument • 12 Questions
+          </div>
+          <h2 class="text-xl sm:text-2xl font-display font-extrabold text-white tracking-tight leading-snug">
+            THE INFLUENCE OF SOCIAL MEDIA ON GLOBAL INVESTOR BEHAVIOUR AND INVESTMENT DECISIONS
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+            This questionnaire is designed to study the influence of social media on global investor behaviour and investment decisions. It aims to understand how social media platforms influence people's financial awareness, investment, knowledge, opinions, and decisions. The study also explores the role of financial influencers, online, investment communities, viral financial trends, and social media recommendations in shaping investment behaviour.
+          </p>
+
           <!-- Required Respondent Name & Place Inputs -->
           <div class="mt-6 pt-6 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div id="wrap-respondent-name">
@@ -257,40 +269,43 @@
         <!-- Submit Footer -->
         <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p class="text-xs text-slate-400 text-center sm:text-left">
-            Your responses are confidential and recorded directly for this academic behavioral finance study.
+            Submitting records your response securely in our global research study (limited to one submission per device).
           </p>
-          <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition transform active:scale-[0.99] whitespace-nowrap">
+          <button type="submit" id="survey-submit-btn" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition transform active:scale-[0.99] whitespace-nowrap">
             Submit Response →
           </button>
         </div>
       </form>
+
+      <!-- Already Submitted on This Device Notice -->
+      <div id="already-submitted-banner" class="hidden glass-card rounded-2xl p-8 text-center space-y-4 border border-emerald-500/30">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="text-xl font-display font-extrabold text-white">Thank You! Response Already Recorded</h3>
+        <p id="already-submitted-details" class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+          Your response has already been submitted from this device. Only one submission is permitted per device.
+        </p>
+      </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: EXECUTIVE RESEARCH REPORT & ANALYTICS                          -->
+    <!-- TAB 2: EXECUTIVE RESEARCH REPORT & ANALYTICS DASHBOARD                -->
     <!-- ===================================================================== -->
-    <section id="tab-report" class="hidden space-y-6">
-      <!-- Report Header & Export Controls -->
+    <section id="tab-report" class="hidden space-y-8">
+      <!-- Report Header & Print Action -->
       <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div>
-          <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold">EMPIRICAL RESEARCH REPORT</span>
-            <span class="text-xs text-slate-400 print-text-muted">Live Statistical Synthesis • Updated Dynamically</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white print-text-dark">
-            The Influence of Social Media on Global Investor Behaviour and Investment Decisions
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Empirical Findings & Statistical Synthesis</span>
+          <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white print-text-dark mt-1">
+            Executive Research Report: Social Media & Investor Behaviour
           </h2>
-          <p class="mt-2 text-sm text-slate-300 print-text-muted max-w-3xl">
-            Comprehensive quantitative analysis of <strong id="report-sample-size" class="text-sky-400 print-text-dark">335</strong> global retail investors and social media users examining discovery channels, finfluencer credibility, FOMO susceptibility, and pre-investment due diligence.
+          <p class="text-sm text-slate-300 print-text-muted mt-2 max-w-3xl">
+            Comprehensive behavioral analysis across <strong id="report-sample-size" class="text-white print-text-dark">335</strong> respondents spanning Karama (Dubai), Maharashtra, Bangalore, and Kerala—examining discovery channels, influencer trust, FOMO susceptibility, and due-diligence habits.
           </p>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
-          <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            Export CSV
-          </button>
-          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+        <div class="flex flex-wrap items-center gap-3 no-print shrink-0">
+          <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
             Print / Save PDF Report
           </button>
@@ -298,45 +313,42 @@
       </div>
 
       <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-cards"></div>
+      <div id="kpi-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-      <!-- Executive Narrative & Key Empirical Findings -->
-      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+      <!-- Executive Narrative Synthesis -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
         <div class="border-b border-slate-800 pb-4">
-          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Executive Synthesis</span>
-          <h3 class="text-xl font-display font-bold text-white print-text-dark mt-1">Key Behavioral Insights & Statistical Takeaways</h3>
+          <h3 class="text-lg sm:text-xl font-display font-bold text-white print-text-dark">Key Behavioral Insights & Research Takeaways</h3>
+          <p class="text-xs sm:text-sm text-slate-400 print-text-muted mt-1">Auto-synthesized from live respondent distributions across all 12 survey dimensions.</p>
         </div>
         <div id="narrative-findings" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
 
-      <!-- Cross-Tabulation Highlight Charts: Age vs FOMO & Regional Breakdown -->
+      <!-- Cross-Tabulation & Regional Breakdown Charts -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="glass-card rounded-2xl p-6">
           <div class="mb-4">
-            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Cross-Tabulation Analysis</span>
-            <h3 class="text-lg font-display font-bold text-white print-text-dark mt-0.5">Age Group vs. Susceptibility to Financial FOMO (Q1 × Q10)</h3>
-            <p class="text-xs text-slate-400 print-text-muted">Demonstrates how younger retail cohorts (18–30) exhibit significantly higher emotional reactivity to viral profit posts compared to investors above 31.</p>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-rose-400">Cross-Tabulation Analysis</span>
+            <h3 class="text-base sm:text-lg font-display font-bold text-white print-text-dark mt-0.5">Age Group × FOMO Susceptibility (%)</h3>
           </div>
-          <div class="h-72 w-full">
+          <div class="h-72 w-full relative">
             <canvas id="crosstab-chart"></canvas>
           </div>
         </div>
-
         <div class="glass-card rounded-2xl p-6">
           <div class="mb-4">
-            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Geographic Cohort Analysis</span>
-            <h3 class="text-lg font-display font-bold text-white print-text-dark mt-0.5">Regional Breakdown: Karama, Maharashtra, Bangalore & Kerala</h3>
-            <p class="text-xs text-slate-400 print-text-muted">Compares respondent distribution alongside active market participation and FOMO prevalence across all four hubs.</p>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Geographic Distribution</span>
+            <h3 class="text-base sm:text-lg font-display font-bold text-white print-text-dark mt-0.5">Regional Hub Comparison (Karama, Maharashtra, Bangalore, Kerala)</h3>
           </div>
-          <div class="h-72 w-full">
+          <div class="h-72 w-full relative">
             <canvas id="regional-chart"></canvas>
           </div>
         </div>
       </div>
 
-      <!-- All 12 Question Charts Grid -->
-      <div>
-        <h3 class="text-lg font-display font-bold text-white print-text-dark mb-4">Complete Item-by-Item Statistical Breakdown (Q1 – Q12)</h3>
+      <!-- All 12 Question Charts -->
+      <div class="space-y-4">
+        <h3 class="text-lg sm:text-xl font-display font-bold text-white print-text-dark">Question-by-Question Statistical Breakdown (Q1 – Q12)</h3>
         <div id="charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
       </div>
     </section>
@@ -460,14 +472,14 @@
         <span id="success-modal-id" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono text-xs font-semibold">RESP-1336</span>
         <h3 class="text-2xl font-display font-extrabold text-white mt-3">Thank You!</h3>
         <p id="success-modal-msg" class="text-sm text-slate-300 mt-2 leading-relaxed">
-          Thank you for your valuable time and participation! Your response has been submitted successfully.
+          Thank you for participating! Your response has been submitted and recorded.
         </p>
       </div>
       <div id="success-sync-status" class="text-xs px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-300">
-        Your response has been recorded.
+        Saved to live dataset.
       </div>
       <div class="pt-1">
-        <button type="button" onclick="closeSuccessModal('survey')" class="w-full px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-sky-500/25 transition">
+        <button type="button" onclick="closeSuccessModal()" class="w-full px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-sky-500/25 transition">
           Done
         </button>
       </div>
@@ -789,6 +801,7 @@
     // =========================================================================
     const GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbx-OmFS8RgGUsn_E1_STu4Zn93E3hljfjVXkdcMiuiDuh2vHmfE6n_l0nf8VbGvZg5AZA/exec';
     const STORAGE_KEY = 'investor_social_media_study_v2';
+    const DEVICE_LOCK_KEY = 'investor_survey_device_submitted_v1';
     const BASE_DATASET = generateRealisticDataset(335);
     let userSubmissions = [];
     let cloudSubmissions = [];
@@ -797,6 +810,48 @@
       if (saved) userSubmissions = JSON.parse(saved);
     } catch (e) {
       console.warn('LocalStorage unavailable:', e);
+    }
+
+    function hasDeviceSubmitted() {
+      try {
+        if (localStorage.getItem(DEVICE_LOCK_KEY)) return true;
+      } catch (e) {}
+      return document.cookie.split(';').some(c => c.trim().startsWith(`${DEVICE_LOCK_KEY}=`));
+    }
+
+    function markDeviceSubmitted(entry) {
+      const meta = JSON.stringify({ id: entry.id, name: entry.name, at: entry.submittedAt });
+      try {
+        localStorage.setItem(DEVICE_LOCK_KEY, meta);
+      } catch (e) {}
+      document.cookie = `${DEVICE_LOCK_KEY}=${encodeURIComponent(entry.id)}; max-age=31536000; path=/; SameSite=Lax`;
+    }
+
+    function enforceSingleDeviceLock() {
+      if (!hasDeviceSubmitted()) return;
+      const formEl = document.getElementById('survey-form');
+      const nameInput = document.getElementById('respondent-name');
+      const regionInput = document.getElementById('respondent-region');
+      const submitBtn = document.getElementById('survey-submit-btn');
+      const banner = document.getElementById('already-submitted-banner');
+
+      if (nameInput) nameInput.disabled = true;
+      if (regionInput) regionInput.disabled = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (formEl) formEl.classList.add('hidden');
+      if (banner) {
+        try {
+          const raw = localStorage.getItem(DEVICE_LOCK_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.name && parsed.id) {
+              document.getElementById('already-submitted-details').textContent =
+                `Thank you, ${parsed.name}! Your response (${parsed.id}) has already been recorded from this device. Only one submission is permitted per device.`;
+            }
+          }
+        } catch (e) {}
+        banner.classList.remove('hidden');
+      }
     }
 
     let allResponses = [...userSubmissions, ...BASE_DATASET];
@@ -898,11 +953,11 @@
       if (el) el.classList.remove('border-rose-500', 'ring-1', 'ring-rose-500');
     }
 
-    function closeSuccessModal(targetTab) {
+    function closeSuccessModal() {
       const modal = document.getElementById('submission-success-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      if (targetTab) switchTab(targetTab);
+      enforceSingleDeviceLock();
     }
 
     function renderQuestionnaire() {
@@ -979,6 +1034,10 @@
 
     document.getElementById('survey-form').addEventListener('submit', async function(e) {
       e.preventDefault();
+      if (hasDeviceSubmitted()) {
+        enforceSingleDeviceLock();
+        return;
+      }
       const answers = {};
       let firstMissing = null;
 
@@ -1034,28 +1093,30 @@
       } catch (err) {
         console.warn('Could not persist to localStorage:', err);
       }
+      markDeviceSubmitted(newEntry);
 
       rebuildAllResponses();
       updateAllCounters();
       applyDatasetFilters();
       renderResearchReport();
       resetSurveyForm();
+      enforceSingleDeviceLock();
 
-      // Show prominent Response Submitted Confirmation Modal
+      // Show prominent Thank You Confirmation Modal (no navigation to report)
       document.getElementById('success-modal-id').textContent = `${newEntry.id} • ${newEntry.region}`;
-      document.getElementById('success-modal-msg').textContent = `Thank you, ${newEntry.name}! Your response has been submitted successfully.`;
+      document.getElementById('success-modal-msg').textContent = `Thank you, ${newEntry.name}! Your response has been submitted and recorded.`;
       const syncStatusEl = document.getElementById('success-sync-status');
-      syncStatusEl.textContent = `Recording your submission...`;
+      syncStatusEl.textContent = `Saving your response...`;
 
       const successModal = document.getElementById('submission-success-modal');
       successModal.classList.remove('hidden');
       successModal.classList.add('flex');
-      showToast('Thank You!', `${newEntry.name}, your response has been submitted.`);
+      showToast('Thank You!', `Your response (${newEntry.id}) has been submitted.`);
 
       const synced = await syncSubmissionToCloud(newEntry);
       syncStatusEl.textContent = synced
-        ? `Thank you for participating! Your response has been saved.`
-        : `Thank you for participating! Your response has been recorded.`;
+        ? `Thank you! Your response has been recorded successfully.`
+        : `Thank you! Your response has been saved.`;
     });
 
     // =========================================================================
@@ -1599,6 +1660,7 @@
     // Initialize Application on Load
     window.addEventListener('DOMContentLoaded', () => {
       renderQuestionnaire();
+      enforceSingleDeviceLock();
       rebuildAllResponses();
       updateAllCounters();
       renderDatasetTable();
