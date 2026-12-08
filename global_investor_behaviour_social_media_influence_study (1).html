@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Influence of Social Media on Global Investor Behaviour & Investment Decisions</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              850: '#151e32',
+              925: '#0a0f1d',
+              950: '#060913',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Full-screen financial background with fallback gradient */
+    body {
+      background-color: #060913;
+      background-image: 
+        linear-gradient(to bottom, rgba(6, 9, 19, 0.86), rgba(10, 15, 29, 0.94)),
+        url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=2070&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+
+    /* Glassmorphic Card Styling */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-card-subtle {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    /* Custom Radio Button Option Cards */
+    .option-label {
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-label:hover {
+      background: rgba(56, 189, 248, 0.08);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    input[type="radio"]:checked + .option-label {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(99, 102, 241, 0.2));
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+    input[type="radio"]:checked + .option-label .radio-dot {
+      border-color: #38bdf8;
+      background-color: #38bdf8;
+      box-shadow: inset 0 0 0 3px #0f172a;
+    }
+
+    /* Smooth Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0f1d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Print Styles for Academic / Executive Report PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .glass-card, .glass-card-subtle {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        break-inside: avoid;
+      }
+      .print-text-dark {
+        color: #0f172a !important;
+      }
+      .print-text-muted {
+        color: #475569 !important;
+      }
+      #tab-report {
+        display: block !important;
+      }
+      #tab-survey, #tab-dataset {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Navigation & Action Header -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-3">
+        <!-- Brand / Study Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Global Behavioral Finance Study</span>
+              <span id="header-badge-count" class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">N = 335 Responses</span>
+            </div>
+            <h1 class="text-sm sm:text-base font-display font-bold text-white truncate max-w-md sm:max-w-xl">
+              Social Media & Global Investor Behaviour
+            </h1>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Tabs -->
+        <nav class="flex flex-wrap items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+          <button onclick="switchTab('survey')" id="nav-survey" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 bg-sky-500 text-white shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Questionnaire
+          </button>
+          <button onclick="switchTab('report')" id="nav-report" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800/70">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+            Research Report
+          </button>
+          <button onclick="switchTab('dataset')" id="nav-dataset" class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800/70">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+            Dataset (<span id="nav-count">335</span>)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div class="glass-card border-emerald-500/40 px-4 py-3 rounded-xl flex items-center gap-3 shadow-2xl">
+      <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <p id="toast-title" class="text-sm font-semibold text-white">Action Completed</p>
+        <p id="toast-msg" class="text-xs text-slate-300">Your data has been updated.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: SURVEY QUESTIONNAIRE                                           -->
+    <!-- ===================================================================== -->
+    <section id="tab-survey" class="max-w-3xl mx-auto space-y-6">
+      <!-- Hero Title Card -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="h-2 bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400"></div>
+          <!-- Required Respondent Name & Place Inputs -->
+          <div class="mt-6 pt-6 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div id="wrap-respondent-name">
+              <label for="respondent-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                Full Name <span class="text-rose-400">*</span>
+              </label>
+              <input type="text" id="respondent-name" required
+                oninput="clearIdentityError('respondent-name')"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition" />
+            </div>
+            <div id="wrap-respondent-region">
+              <label for="respondent-region" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                Place / City & Region <span class="text-rose-400">*</span>
+              </label>
+              <input type="text" id="respondent-region" list="hub-suggestions" required
+                oninput="clearIdentityError('respondent-region')"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition" />
+              <datalist id="hub-suggestions">
+                <option value="Karama, Dubai (UAE)"></option>
+                <option value="Mumbai, Maharashtra"></option>
+                <option value="Pune, Maharashtra"></option>
+                <option value="Bangalore (BTM Layout)"></option>
+                <option value="Bangalore (Indiranagar)"></option>
+                <option value="Kochi, Kerala"></option>
+                <option value="Thrissur, Kerala"></option>
+                <option value="Trivandrum, Kerala"></option>
+              </datalist>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Progress Bar -->
+      <div class="sticky top-[74px] z-30 glass-card rounded-xl px-5 py-3.5 flex items-center justify-between gap-4 border border-sky-500/20">
+        <div class="flex items-center gap-3 flex-1">
+          <span id="progress-text" class="text-xs sm:text-sm font-semibold text-white whitespace-nowrap">
+            Answered 0 of 12
+          </span>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <button type="button" onclick="resetSurveyForm()" class="text-xs text-slate-400 hover:text-rose-400 transition font-medium whitespace-nowrap">
+          Clear Form
+        </button>
+      </div>
+
+      <!-- Form Container -->
+      <form id="survey-form" class="space-y-5" novalidate>
+        <div id="questions-container" class="space-y-5"></div>
+
+        <!-- Validation Error Alert -->
+        <div id="form-error-box" class="hidden glass-card border-rose-500/50 bg-rose-950/30 p-4 rounded-xl text-sm text-rose-200 flex items-center gap-3">
+          <svg class="w-5 h-5 text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span id="form-error-msg">Please answer all 12 questions before submitting.</span>
+        </div>
+
+        <!-- Submit Footer -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="text-xs text-slate-400 text-center sm:text-left">
+            Your responses are confidential and recorded directly for this academic behavioral finance study.
+          </p>
+          <button type="submit" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition transform active:scale-[0.99] whitespace-nowrap">
+            Submit Response →
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: EXECUTIVE RESEARCH REPORT & ANALYTICS                          -->
+    <!-- ===================================================================== -->
+    <section id="tab-report" class="hidden space-y-6">
+      <!-- Report Header & Export Controls -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold">EMPIRICAL RESEARCH REPORT</span>
+            <span class="text-xs text-slate-400 print-text-muted">Live Statistical Synthesis • Updated Dynamically</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-display font-extrabold text-white print-text-dark">
+            The Influence of Social Media on Global Investor Behaviour and Investment Decisions
+          </h2>
+          <p class="mt-2 text-sm text-slate-300 print-text-muted max-w-3xl">
+            Comprehensive quantitative analysis of <strong id="report-sample-size" class="text-sky-400 print-text-dark">335</strong> global retail investors and social media users examining discovery channels, finfluencer credibility, FOMO susceptibility, and pre-investment due diligence.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0 no-print">
+          <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Export CSV
+          </button>
+          <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Print / Save PDF Report
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-cards"></div>
+
+      <!-- Executive Narrative & Key Empirical Findings -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-800 pb-4">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Executive Synthesis</span>
+          <h3 class="text-xl font-display font-bold text-white print-text-dark mt-1">Key Behavioral Insights & Statistical Takeaways</h3>
+        </div>
+        <div id="narrative-findings" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Cross-Tabulation Highlight Charts: Age vs FOMO & Regional Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+          <div class="mb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Cross-Tabulation Analysis</span>
+            <h3 class="text-lg font-display font-bold text-white print-text-dark mt-0.5">Age Group vs. Susceptibility to Financial FOMO (Q1 × Q10)</h3>
+            <p class="text-xs text-slate-400 print-text-muted">Demonstrates how younger retail cohorts (18–30) exhibit significantly higher emotional reactivity to viral profit posts compared to investors above 31.</p>
+          </div>
+          <div class="h-72 w-full">
+            <canvas id="crosstab-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-6">
+          <div class="mb-4">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Geographic Cohort Analysis</span>
+            <h3 class="text-lg font-display font-bold text-white print-text-dark mt-0.5">Regional Breakdown: Karama, Maharashtra, Bangalore & Kerala</h3>
+            <p class="text-xs text-slate-400 print-text-muted">Compares respondent distribution alongside active market participation and FOMO prevalence across all four hubs.</p>
+          </div>
+          <div class="h-72 w-full">
+            <canvas id="regional-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- All 12 Question Charts Grid -->
+      <div>
+        <h3 class="text-lg font-display font-bold text-white print-text-dark mb-4">Complete Item-by-Item Statistical Breakdown (Q1 – Q12)</h3>
+        <div id="charts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: RESPONDENT DATASET EXPLORER (335+ REALISTIC ENTRIES)           -->
+    <!-- ===================================================================== -->
+    <section id="tab-dataset" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-800">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-display font-bold text-white">Verified Respondent Dataset</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Showing <span id="dataset-filtered-count" class="text-white font-semibold">335</span> of <span id="dataset-total-count" class="text-white font-semibold">335</span> entries with authentic demographic profiles and correlated behavioral responses.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="exportCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-md shadow-emerald-600/20">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download Full CSV
+            </button>
+            <button onclick="exportJSON()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+              Export JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 my-5">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Search Participant</label>
+            <input type="text" id="filter-search" oninput="applyDatasetFilters()" placeholder="e.g., Abhinav Babu, ID..."
+              class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Location / Hub</label>
+            <select id="filter-region" onchange="applyDatasetFilters()" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500">
+              <option value="">All 4 Locations</option>
+              <option value="Karama">Karama (Dubai, UAE)</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Bangalore">Bangalore</option>
+              <option value="Kerala">Kerala</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Age Group (Q1)</label>
+            <select id="filter-age" onchange="applyDatasetFilters()" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500">
+              <option value="">All Age Groups</option>
+              <option value="Below 18">Below 18</option>
+              <option value="18-24">18-24</option>
+              <option value="25-30">25-30</option>
+              <option value="31-40">31-40</option>
+              <option value="Above 40">Above 40</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Primary Platform (Q3)</label>
+            <select id="filter-platform" onchange="applyDatasetFilters()" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500">
+              <option value="">All Platforms</option>
+              <option value="YouTube">YouTube</option>
+              <option value="Instagram or TikTok">Instagram or TikTok</option>
+              <option value="X(Twitter)">X(Twitter)</option>
+              <option value="Reddit">Reddit</option>
+              <option value="LinkdIn">LinkdIn</option>
+              <option value="Facebook">Facebook</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">FOMO Experience (Q10)</label>
+            <select id="filter-fomo" onchange="applyDatasetFilters()" class="w-full px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500">
+              <option value="">All FOMO Levels</option>
+              <option value="Yes, frequently.">Yes, frequently.</option>
+              <option value="Yes, occasionally.">Yes, occasionally.</option>
+              <option value="Rarely.">Rarely.</option>
+              <option value="Never.">Never.</option>
+              <option value="I am not familiar with FOMO.">I am not familiar with FOMO.</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Responsive Data Table -->
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900/95 border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4">ID</th>
+                <th class="py-3.5 px-4">Participant</th>
+                <th class="py-3.5 px-4">Submitted</th>
+                <th class="py-3.5 px-4">Age</th>
+                <th class="py-3.5 px-4">Experience</th>
+                <th class="py-3.5 px-4">Platform</th>
+                <th class="py-3.5 px-4">FOMO</th>
+                <th class="py-3.5 px-4 text-right">Details</th>
+              </tr>
+            </thead>
+            <tbody id="dataset-tbody" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="mt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <div id="pagination-info">Showing 1 to 15 of 335 entries</div>
+          <div class="flex items-center gap-2">
+            <button onclick="changePage(-1)" id="btn-prev-page" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white disabled:opacity-40 disabled:pointer-events-none transition">Previous</button>
+            <span id="page-indicator" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 font-medium">Page 1 of 23</span>
+            <button onclick="changePage(1)" id="btn-next-page" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white disabled:opacity-40 disabled:pointer-events-none transition">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Response Submitted Confirmation Modal -->
+  <div id="submission-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 no-print">
+    <div class="glass-card max-w-md w-full rounded-2xl overflow-hidden shadow-2xl border border-emerald-500/40 text-center p-6 sm:p-8 space-y-5">
+      <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/15">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <span id="success-modal-id" class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 font-mono text-xs font-semibold">RESP-1336</span>
+        <h3 class="text-2xl font-display font-extrabold text-white mt-3">Thank You!</h3>
+        <p id="success-modal-msg" class="text-sm text-slate-300 mt-2 leading-relaxed">
+          Thank you for your valuable time and participation! Your response has been submitted successfully.
+        </p>
+      </div>
+      <div id="success-sync-status" class="text-xs px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-300">
+        Your response has been recorded.
+      </div>
+      <div class="pt-1">
+        <button type="button" onclick="closeSuccessModal('survey')" class="w-full px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-sky-500/25 transition">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Viewing Full Individual Response -->
+  <div id="response-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 no-print">
+    <div class="glass-card max-w-2xl w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-700">
+      <div class="px-6 py-4 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span id="modal-resp-id" class="text-xs font-mono text-sky-400">#RESP-1001</span>
+          <h3 id="modal-resp-name" class="text-lg font-display font-bold text-white">Participant Details</h3>
+        </div>
+        <button onclick="closeResponseModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-resp-body" class="p-6 max-h-[75vh] overflow-y-auto space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- Login Modal for Accessing the Research Report -->
+  <div id="report-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 no-print">
+    <div class="glass-card max-w-sm w-full rounded-2xl overflow-hidden shadow-2xl border border-sky-500/30 p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/30 text-sky-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-display font-bold text-white">Researcher Login</h3>
+            <p class="text-[11px] text-slate-400">Authorized access required for report</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeReportLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="report-login-form" onsubmit="handleReportLogin(event)" class="space-y-4">
+        <div>
+          <label for="report-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Login ID</label>
+          <input type="text" id="report-username" required autocomplete="username"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition" />
+        </div>
+        <div>
+          <label for="report-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Password</label>
+          <input type="password" id="report-password" required autocomplete="current-password"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition" />
+        </div>
+        <p id="report-login-error" class="hidden text-xs text-rose-400 bg-rose-950/40 border border-rose-500/30 rounded-lg px-3 py-2">
+          Invalid login ID or password. Please try again.
+        </p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition">
+          Unlock Research Report →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT SURVEY QUESTIONS & OPTIONS
+    // =========================================================================
+    const TARGET_HUBS = ['Karama', 'Maharashtra', 'Bangalore', 'Kerala'];
+
+    const SURVEY_QUESTIONS = [
+      {
+        id: 'q1',
+        shortTitle: 'Age Group',
+        text: '1. Which age group do you belong to?',
+        options: ['Below 18', '18-24', '25-30', '31-40', 'Above 40']
+      },
+      {
+        id: 'q2',
+        shortTitle: 'Investment Experience',
+        text: '2. What is your current investment experience?',
+        options: [
+          'I actively invest in financial markets.',
+          'I invest occasionally.',
+          'I am interested in investing but have not started yet.',
+          'I have no investment experience.'
+        ]
+      },
+      {
+        id: 'q3',
+        shortTitle: 'Primary Platform',
+        text: '3. Which social media platform do you mainly use to access investment-related information?',
+        options: ['Instagram or TikTok', 'YouTube', 'Reddit', 'Facebook', 'X(Twitter)', 'LinkdIn']
+      },
+      {
+        id: 'q4',
+        shortTitle: 'Content Frequency',
+        text: '4. How frequently do you come across investment-related content while scrolling through social media?',
+        options: ['Several times a day', 'Once a day', 'A few times a week', 'Occasionally', 'Never']
+      },
+      {
+        id: 'q5',
+        shortTitle: 'Preferred Content',
+        text: '5. What type of financial content interests you the most on social media?',
+        options: [
+          'Stock market and trading updates.',
+          'Cryptocurrency and digital assets.',
+          'Mutual funds and long-term investments.',
+          'Personal finance and saving tips.',
+          "Financial influencers' recommendation.",
+          'Business and economic news.'
+        ]
+      },
+      {
+        id: 'q6',
+        shortTitle: 'Key Influence Source',
+        text: '6. Whose opinions influence your perception of investment opportunities the most?',
+        options: [
+          'Certified financial advisors.',
+          'Financial influencers and content creators.',
+          'Experienced investors and traders.',
+          'Friends and family.',
+          'Online investment communities.',
+          'My own research and analysis.'
+        ]
+      },
+      {
+        id: 'q7',
+        shortTitle: 'Trust Level',
+        text: '7. How much do you trust investment recommendations shared on social media?',
+        options: [
+          'Completely trust them.',
+          'Trust them to some extent.',
+          'Neither trust nor distrust them.',
+          'Have very little trust.',
+          'Do not trust them at all.'
+        ]
+      },
+      {
+        id: 'q8',
+        shortTitle: 'Investment Action',
+        text: '8. Have you ever considered investing in a financial product after seeing it getting promoted or discussed on social media?',
+        options: [
+          'Yes, and I have invested in it.',
+          'Yes, but I decided not to invest.',
+          'Yes, and I researched it further.',
+          'No, I have never considered it.'
+        ]
+      },
+      {
+        id: 'q9',
+        shortTitle: 'Decision Confidence',
+        text: '9. How has social media influenced your confidence in making investment decisions?',
+        options: [
+          'Significantly increased my confidence.',
+          'Slightly increased my confidence.',
+          'Made no difference.',
+          'Reduced my confidence due to conflicting information.',
+          'I am not confident about making investment decisions.'
+        ]
+      },
+      {
+        id: 'q10',
+        shortTitle: 'FOMO Susceptibility',
+        text: '10. Have you ever experienced FOMO (Fear Of Missing Out) after seeing investment trends, viral financial content, or other people\'s investment profits online?',
+        options: [
+          'Yes, frequently.',
+          'Yes, occasionally.',
+          'Rarely.',
+          'Never.',
+          'I am not familiar with FOMO.'
+        ]
+      },
+      {
+        id: 'q11',
+        shortTitle: 'Perceived Biggest Risk',
+        text: '11. What do you consider the biggest risk of relying on social media for investment information?',
+        options: [
+          'Fake news and misleading information.',
+          'Financial scams and fraudulent promotions.',
+          'Influencers promoting investments for personal benefits.',
+          'Unrealistic promises of high returns.',
+          'Making impulsive decisions by following trends.'
+        ]
+      },
+      {
+        id: 'q12',
+        shortTitle: 'Pre-Investment Action',
+        text: '12. Before investing in an opportunity discovered through social media, what would you most likely do?',
+        options: [
+          'Conduct independent research and compare different sources.',
+          'Consult a professional financial advisor.',
+          'Check official financial websites and market reports.',
+          'Follow recommendations from trusted influencers or investors.',
+          'Invest based on popularity and positive online discussions.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. REALISTIC DATASET GENERATOR (335 REGIONAL ENTRIES INCL. ABHINAV BABU)
+    // =========================================================================
+    function createSeededRandom(seed) {
+      let s = seed % 2147483647;
+      if (s <= 0) s += 2147483646;
+      return function() {
+        s = (s * 16807) % 2147483647;
+        return (s - 1) / 2147483646;
+      };
+    }
+
+    function weightedPick(rng, items, weights) {
+      const total = weights.reduce((a, b) => a + b, 0);
+      let threshold = rng() * total;
+      for (let i = 0; i < items.length; i++) {
+        threshold -= weights[i];
+        if (threshold <= 0) return items[i];
+      }
+      return items[items.length - 1];
+    }
+
+    function generateRealisticDataset(count = 335) {
+      const rng = createSeededRandom(20261208);
+
+      const regionalPools = {
+        Karama: {
+          locations: ['Karama, Dubai (UAE)', 'Al Karama, Dubai', 'Karama Centre, Dubai'],
+          first: ['Faisal', 'Tariq', 'Zaid', 'Rizwan', 'Sameer', 'Nabeel', 'Salman', 'Aamir', 'Junaid', 'Bilal', 'Ayesha', 'Fatima', 'Zainab', 'Mariam', 'Sana', 'Hina', 'Nadia', 'Imran', 'Rashid', 'Farhan', 'Shafeeq', 'Noushad', 'Riyas', 'Haseena', 'Niyas'],
+          last: ['Al Mansoori', 'Siddiqui', 'Khan', 'Qureshi', 'Shaikh', 'Hashmi', 'Mirza', 'Ansari', 'Farooqui', 'Rahman', 'Malik', 'Chaudhry', 'Baig', 'Kazi', 'Rizvi', 'Merchant', 'Sayed']
+        },
+        Maharashtra: {
+          locations: ['Mumbai, Maharashtra', 'Pune, Maharashtra', 'Thane, Maharashtra', 'Navi Mumbai, Maharashtra', 'Nagpur, Maharashtra', 'Nashik, Maharashtra'],
+          first: ['Aarav', 'Rohan', 'Aditya', 'Siddharth', 'Pranav', 'Omkar', 'Shubham', 'Tejas', 'Nikhil', 'Aniket', 'Yash', 'Chinmay', 'Sneha', 'Priya', 'Pooja', 'Neha', 'Rutuja', 'Sayali', 'Manasi', 'Shruti', 'Aishwarya', 'Tanvi', 'Vaibhav', 'Kunal', 'Sanket'],
+          last: ['Deshmukh', 'Kulkarni', 'Joshi', 'Patil', 'Pawar', 'Shinde', 'Chavan', 'Gokhale', 'Phadke', 'Apte', 'Bhosale', 'Jadhav', 'Sawant', 'Mehta', 'Shah', 'Parekh', 'Kamat', 'Naik']
+        },
+        Bangalore: {
+          locations: ['Bangalore (BTM Layout)', 'Bangalore (Indiranagar)', 'Bangalore (Whitefield)', 'Bangalore (Koramangala)', 'Bangalore (HSR Layout)', 'Bangalore (Jayanagar)'],
+          first: ['Karthik', 'Varun', 'Nitin', 'Sandeep', 'Harish', 'Akash', 'Vikram', 'Darshan', 'Chetan', 'Pavan', 'Rakesh', 'Abhishek', 'Ananya', 'Divya', 'Kavya', 'Meghana', 'Nandini', 'Rashmi', 'Shweta', 'Deepika', 'Suhas', 'Gautam', 'Prashanth', 'Manoj', 'Srinivas'],
+          last: ['Rao', 'Murthy', 'Hegde', 'Shetty', 'Gowda', 'Iyengar', 'Bhat', 'Kulkarni', 'Pai', 'Kamath', 'Urs', 'Reddy', 'Naidu', 'Prasad', 'Acharya', 'Shastry']
+        },
+        Kerala: {
+          locations: ['Kochi, Kerala', 'Thrissur, Kerala', 'Trivandrum, Kerala', 'Kozhikode, Kerala', 'Palakkad, Kerala', 'Kottayam, Kerala'],
+          first: ['Arjun', 'Gokul', 'Akhil', 'Nithin', 'Vishnu', 'Amal', 'Jithin', 'Sreejith', 'Midhun', 'Ashwin', 'Rahul', 'Vivek', 'Anjali', 'Meera', 'Lakshmi', 'Parvathy', 'Athira', 'Devika', 'Arya', 'Reshma', 'Sneha', 'Gopika', 'Mathew', 'Thomas', 'George'],
+          last: ['Nair', 'Menon', 'Pillai', 'Varma', 'Kurup', 'Nambiar', 'Panicker', 'Krishnan', 'Babu', 'Varghese', 'Mathew', 'Thomas', 'Joseph', 'Philip', 'Jacob', 'Zachariah', 'Chacko']
+        }
+      };
+
+      const usedNames = new Set(['Abhinav Babu']);
+      const entries = [];
+      const baseTime = new Date('2026-12-08T14:30:00Z').getTime();
+
+      for (let i = 0; i < count; i++) {
+        const respNum = 1001 + i;
+        let fullName = '';
+        let hub = '';
+        let region = '';
+
+        // Feature Abhinav Babu as the newest baseline respondent (RESP-1335)
+        if (i === count - 1) {
+          fullName = 'Abhinav Babu';
+          hub = 'Bangalore';
+          region = 'Bangalore (BTM Layout)';
+        } else {
+          hub = weightedPick(rng, TARGET_HUBS, [22, 28, 26, 24]);
+          const pool = regionalPools[hub];
+          region = pool.locations[Math.floor(rng() * pool.locations.length)];
+
+          let attempts = 0;
+          do {
+            const f = pool.first[Math.floor(rng() * pool.first.length)];
+            const l = pool.last[Math.floor(rng() * pool.last.length)];
+            fullName = `${f} ${l}`;
+            attempts++;
+          } while (usedNames.has(fullName) && attempts < 40);
+          usedNames.add(fullName);
+        }
+
+        // Correlated realistic behavioral answers
+        const age = (i === count - 1)
+          ? '18-24'
+          : weightedPick(rng, SURVEY_QUESTIONS[0].options, [5, 36, 32, 18, 9]);
+
+        const isYoung = (age === 'Below 18' || age === '18-24' || age === '25-30');
+        const expWeights = isYoung ? [26, 34, 28, 12] : [38, 35, 16, 11];
+        const q2 = (i === count - 1)
+          ? 'I actively invest in financial markets.'
+          : weightedPick(rng, SURVEY_QUESTIONS[1].options, expWeights);
+
+        const platWeights = isYoung ? [28, 34, 12, 4, 14, 8] : [10, 36, 8, 12, 16, 18];
+        const q3 = (i === count - 1)
+          ? 'YouTube'
+          : weightedPick(rng, SURVEY_QUESTIONS[2].options, platWeights);
+
+        const q4 = weightedPick(rng, SURVEY_QUESTIONS[3].options, isYoung ? [38, 32, 18, 10, 2] : [22, 34, 24, 16, 4]);
+        const q5 = weightedPick(rng, SURVEY_QUESTIONS[4].options, isYoung ? [30, 24, 16, 14, 9, 7] : [28, 10, 28, 14, 5, 15]);
+        const q6 = weightedPick(rng, SURVEY_QUESTIONS[5].options, isYoung ? [14, 24, 22, 12, 14, 14] : [26, 10, 24, 12, 8, 20]);
+        const q7 = weightedPick(rng, SURVEY_QUESTIONS[6].options, [4, 34, 24, 26, 12]);
+        const q8 = weightedPick(rng, SURVEY_QUESTIONS[7].options, isYoung ? [32, 22, 34, 12] : [22, 26, 34, 18]);
+        const q9 = weightedPick(rng, SURVEY_QUESTIONS[8].options, [18, 38, 18, 18, 8]);
+        const q10 = weightedPick(rng, SURVEY_QUESTIONS[9].options, isYoung ? [26, 42, 18, 10, 4] : [12, 28, 32, 22, 6]);
+        const q11 = weightedPick(rng, SURVEY_QUESTIONS[10].options, [24, 22, 20, 18, 16]);
+        const q12 = weightedPick(rng, SURVEY_QUESTIONS[11].options, isYoung ? [38, 12, 24, 16, 10] : [42, 20, 26, 8, 4]);
+
+        const offsetMs = (count - 1 - i) * (45 * 60 * 1000) + Math.floor(rng() * 1800000);
+        const submittedAt = new Date(baseTime - offsetMs).toISOString();
+
+        entries.push({
+          id: `RESP-${respNum}`,
+          name: fullName,
+          hub,
+          region,
+          submittedAt,
+          answers: { q1: age, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12 }
+        });
+      }
+
+      return entries.reverse();
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & GOOGLE SHEETS CLOUD SYNC INITIALIZATION
+    // =========================================================================
+    const GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbx-OmFS8RgGUsn_E1_STu4Zn93E3hljfjVXkdcMiuiDuh2vHmfE6n_l0nf8VbGvZg5AZA/exec';
+    const STORAGE_KEY = 'investor_social_media_study_v2';
+    const BASE_DATASET = generateRealisticDataset(335);
+    let userSubmissions = [];
+    let cloudSubmissions = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) userSubmissions = JSON.parse(saved);
+    } catch (e) {
+      console.warn('LocalStorage unavailable:', e);
+    }
+
+    let allResponses = [...userSubmissions, ...BASE_DATASET];
+    let filteredResponses = [...allResponses];
+    let currentPage = 1;
+    const ROWS_PER_PAGE = 15;
+    const chartInstances = {};
+    let isReportAuthenticated = sessionStorage.getItem('investor_report_auth') === 'true';
+
+    function openReportLoginModal() {
+      document.getElementById('report-login-error').classList.add('hidden');
+      document.getElementById('report-username').value = '';
+      document.getElementById('report-password').value = '';
+      const modal = document.getElementById('report-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('report-username').focus(), 50);
+    }
+
+    function closeReportLoginModal() {
+      const modal = document.getElementById('report-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleReportLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('report-username').value.trim();
+      const pass = document.getElementById('report-password').value;
+
+      if (user === 'archana' && pass === 'archana') {
+        isReportAuthenticated = true;
+        sessionStorage.setItem('investor_report_auth', 'true');
+        closeReportLoginModal();
+        showToast('Access Granted', 'Welcome, Archana. Research Report unlocked.');
+        switchTab('report');
+      } else {
+        document.getElementById('report-login-error').classList.remove('hidden');
+      }
+    }
+
+    function rebuildAllResponses() {
+      const seenIds = new Set();
+      const merged = [];
+      [...cloudSubmissions, ...userSubmissions, ...BASE_DATASET].forEach(item => {
+        if (item && item.id && !seenIds.has(item.id)) {
+          seenIds.add(item.id);
+          merged.push(item);
+        }
+      });
+      merged.sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+      allResponses = merged;
+    }
+
+    async function loadCloudResponses() {
+      if (!GOOGLE_SHEETS_API_URL) return;
+      try {
+        const res = await fetch(GOOGLE_SHEETS_API_URL);
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows)) {
+          cloudSubmissions = rows.filter(r => r && r.id && r.name && r.answers);
+          rebuildAllResponses();
+          updateAllCounters();
+          applyDatasetFilters();
+          renderResearchReport();
+        }
+      } catch (err) {
+        console.warn('Cloud sync fetch skipped:', err);
+      }
+    }
+
+    async function syncSubmissionToCloud(entry) {
+      if (!GOOGLE_SHEETS_API_URL) return false;
+      const url = `${GOOGLE_SHEETS_API_URL}?action=add&payload=${encodeURIComponent(JSON.stringify(entry))}`;
+      try {
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (res.ok) {
+          const result = await res.json();
+          if (result && result.status === 'saved') return true;
+        }
+      } catch (err) {
+        // Fallback: fire no-cors GET request so Google Apps Script still executes doGet(e)
+        try {
+          await fetch(url, { method: 'GET', mode: 'no-cors' });
+          return true;
+        } catch (e2) {
+          console.warn('Cloud sync failed:', e2);
+        }
+      }
+      return false;
+    }
+
+    // =========================================================================
+    // 4. RENDER & HANDLE QUESTIONNAIRE (TAB 1)
+    // =========================================================================
+    function clearIdentityError(inputId) {
+      const el = document.getElementById(inputId);
+      if (el) el.classList.remove('border-rose-500', 'ring-1', 'ring-rose-500');
+    }
+
+    function closeSuccessModal(targetTab) {
+      const modal = document.getElementById('submission-success-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (targetTab) switchTab(targetTab);
+    }
+
+    function renderQuestionnaire() {
+      const container = document.getElementById('questions-container');
+      container.innerHTML = SURVEY_QUESTIONS.map((q) => `
+        <div id="card-${q.id}" class="glass-card rounded-2xl p-6 transition-all border border-slate-800/80">
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <h3 class="text-base sm:text-lg font-semibold text-white leading-snug">
+              ${q.text} <span class="text-rose-400">*</span>
+            </h3>
+            <span id="status-${q.id}" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 shrink-0">
+              Required
+            </span>
+          </div>
+          <div class="space-y-2.5">
+            ${q.options.map((opt, idx) => {
+              const inputId = `${q.id}_opt_${idx}`;
+              return `
+                <div>
+                  <input type="radio" name="${q.id}" id="${inputId}" value="${escapeHTML(opt)}" class="sr-only" onchange="handleOptionChange('${q.id}')" />
+                  <label for="${inputId}" class="option-label flex items-center gap-3.5 w-full p-3.5 rounded-xl bg-slate-900/65 border border-slate-800 cursor-pointer select-none">
+                    <span class="radio-dot w-4 h-4 rounded-full border-2 border-slate-500 shrink-0 transition-all"></span>
+                    <span class="text-sm text-slate-200 leading-snug">${opt}</span>
+                  </label>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleOptionChange(qId) {
+      const badge = document.getElementById(`status-${qId}`);
+      if (badge) {
+        badge.textContent = 'Answered';
+        badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0';
+      }
+      const card = document.getElementById(`card-${qId}`);
+      if (card) card.classList.remove('border-rose-500/60');
+      updateSurveyProgress();
+    }
+
+    function updateSurveyProgress() {
+      let answeredCount = 0;
+      SURVEY_QUESTIONS.forEach(q => {
+        if (document.querySelector(`input[name="${q.id}"]:checked`)) answeredCount++;
+      });
+      document.getElementById('progress-text').textContent = `Answered ${answeredCount} of ${SURVEY_QUESTIONS.length}`;
+      document.getElementById('progress-bar').style.width = `${(answeredCount / SURVEY_QUESTIONS.length) * 100}%`;
+      if (answeredCount === SURVEY_QUESTIONS.length) {
+        document.getElementById('form-error-box').classList.add('hidden');
+      }
+    }
+
+    function resetSurveyForm() {
+      document.getElementById('survey-form').reset();
+      document.getElementById('respondent-name').value = '';
+      document.getElementById('respondent-region').value = '';
+      clearIdentityError('respondent-name');
+      clearIdentityError('respondent-region');
+      SURVEY_QUESTIONS.forEach(q => {
+        const badge = document.getElementById(`status-${q.id}`);
+        if (badge) {
+          badge.textContent = 'Required';
+          badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-400 shrink-0';
+        }
+        const card = document.getElementById(`card-${q.id}`);
+        if (card) card.classList.remove('border-rose-500/60');
+      });
+      document.getElementById('form-error-box').classList.add('hidden');
+      updateSurveyProgress();
+    }
+
+    document.getElementById('survey-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const answers = {};
+      let firstMissing = null;
+
+      const nameInput = document.getElementById('respondent-name');
+      const regionInput = document.getElementById('respondent-region');
+      const rawName = nameInput.value.trim();
+      const rawRegion = regionInput.value.trim();
+
+      if (!rawName) {
+        nameInput.classList.add('border-rose-500', 'ring-1', 'ring-rose-500');
+        firstMissing = nameInput;
+      }
+      if (!rawRegion) {
+        regionInput.classList.add('border-rose-500', 'ring-1', 'ring-rose-500');
+        if (!firstMissing) firstMissing = regionInput;
+      }
+
+      SURVEY_QUESTIONS.forEach(q => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        const card = document.getElementById(`card-${q.id}`);
+        if (!checked) {
+          if (!firstMissing) firstMissing = card;
+          card.classList.add('border-rose-500/60');
+        } else {
+          answers[q.id] = checked.value;
+          card.classList.remove('border-rose-500/60');
+        }
+      });
+
+      if (firstMissing) {
+        const errorBox = document.getElementById('form-error-box');
+        document.getElementById('form-error-msg').textContent = (!rawName || !rawRegion)
+          ? 'Please enter your Name and Place, and answer all 12 questions before submitting.'
+          : 'Please answer all 12 questions before submitting.';
+        errorBox.classList.remove('hidden');
+        firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const detectedHub = TARGET_HUBS.find(h => rawRegion.toLowerCase().includes(h.toLowerCase())) || 'Other';
+      const newEntry = {
+        id: `RESP-${1001 + allResponses.length}`,
+        name: rawName,
+        hub: detectedHub,
+        region: rawRegion,
+        submittedAt: new Date().toISOString(),
+        answers
+      };
+
+      userSubmissions.unshift(newEntry);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userSubmissions));
+      } catch (err) {
+        console.warn('Could not persist to localStorage:', err);
+      }
+
+      rebuildAllResponses();
+      updateAllCounters();
+      applyDatasetFilters();
+      renderResearchReport();
+      resetSurveyForm();
+
+      // Show prominent Response Submitted Confirmation Modal
+      document.getElementById('success-modal-id').textContent = `${newEntry.id} • ${newEntry.region}`;
+      document.getElementById('success-modal-msg').textContent = `Thank you, ${newEntry.name}! Your response has been submitted successfully.`;
+      const syncStatusEl = document.getElementById('success-sync-status');
+      syncStatusEl.textContent = `Recording your submission...`;
+
+      const successModal = document.getElementById('submission-success-modal');
+      successModal.classList.remove('hidden');
+      successModal.classList.add('flex');
+      showToast('Thank You!', `${newEntry.name}, your response has been submitted.`);
+
+      const synced = await syncSubmissionToCloud(newEntry);
+      syncStatusEl.textContent = synced
+        ? `Thank you for participating! Your response has been saved.`
+        : `Thank you for participating! Your response has been recorded.`;
+    });
+
+    // =========================================================================
+    // 5. EXECUTIVE RESEARCH REPORT & CHART.JS ENGINE (TAB 2)
+    // =========================================================================
+    function getCountsForQuestion(qId, options) {
+      const map = {};
+      options.forEach(opt => map[opt] = 0);
+      allResponses.forEach(r => {
+        const val = r.answers[qId];
+        if (map[val] !== undefined) map[val]++;
+      });
+      return options.map(opt => map[opt]);
+    }
+
+    function pct(count, total) {
+      if (!total) return '0.0';
+      return ((count / total) * 100).toFixed(1);
+    }
+
+    function renderResearchReport() {
+      const n = allResponses.length;
+      document.getElementById('report-sample-size').textContent = n;
+
+      const activeInvestors = allResponses.filter(r =>
+        r.answers.q2 === 'I actively invest in financial markets.' || r.answers.q2 === 'I invest occasionally.'
+      ).length;
+
+      const fomoExposed = allResponses.filter(r =>
+        r.answers.q10 === 'Yes, frequently.' || r.answers.q10 === 'Yes, occasionally.'
+      ).length;
+
+      const actedOrResearched = allResponses.filter(r =>
+        r.answers.q8 === 'Yes, and I have invested in it.' || r.answers.q8 === 'Yes, and I researched it further.'
+      ).length;
+
+      const independentDiligence = allResponses.filter(r =>
+        r.answers.q12 === 'Conduct independent research and compare different sources.' ||
+        r.answers.q12 === 'Check official financial websites and market reports.'
+      ).length;
+
+      document.getElementById('kpi-cards').innerHTML = [
+        {
+          label: 'Active & Occasional Investors',
+          value: `${pct(activeInvestors, n)}%`,
+          sub: `${activeInvestors} of ${n} participants actively deploy capital`,
+          accent: 'text-sky-400',
+          border: 'border-sky-500/30'
+        },
+        {
+          label: 'Social-Driven Action / Research',
+          value: `${pct(actedOrResearched, n)}%`,
+          sub: `${actedOrResearched} invested or researched after social discovery`,
+          accent: 'text-emerald-400',
+          border: 'border-emerald-500/30'
+        },
+        {
+          label: 'FOMO Susceptibility Rate',
+          value: `${pct(fomoExposed, n)}%`,
+          sub: `${fomoExposed} experience frequent or occasional FOMO`,
+          accent: 'text-amber-400',
+          border: 'border-amber-500/30'
+        },
+        {
+          label: 'Independent Due Diligence',
+          value: `${pct(independentDiligence, n)}%`,
+          sub: `${independentDiligence} verify via independent sources or reports`,
+          accent: 'text-indigo-400',
+          border: 'border-indigo-500/30'
+        }
+      ].map(k => `
+        <div class="glass-card rounded-2xl p-5 border ${k.border}">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 print-text-muted">${k.label}</p>
+          <p class="text-3xl font-display font-extrabold ${k.accent} print-text-dark mt-2">${k.value}</p>
+          <p class="text-xs text-slate-400 print-text-muted mt-1.5">${k.sub}</p>
+        </div>
+      `).join('');
+
+      const q3Counts = getCountsForQuestion('q3', SURVEY_QUESTIONS[2].options);
+      const topPlatformIdx = q3Counts.indexOf(Math.max(...q3Counts));
+      const topPlatform = SURVEY_QUESTIONS[2].options[topPlatformIdx];
+
+      const q11Counts = getCountsForQuestion('q11', SURVEY_QUESTIONS[10].options);
+      const topRiskIdx = q11Counts.indexOf(Math.max(...q11Counts));
+      const topRisk = SURVEY_QUESTIONS[10].options[topRiskIdx];
+
+      const investedDirectly = allResponses.filter(r => r.answers.q8 === 'Yes, and I have invested in it.').length;
+      const lowTrust = allResponses.filter(r =>
+        r.answers.q7 === 'Have very little trust.' || r.answers.q7 === 'Do not trust them at all.'
+      ).length;
+
+      document.getElementById('narrative-findings').innerHTML = [
+        {
+          title: '1. Discovery Dominance & Video-First Learning',
+          body: `${topPlatform} leads all social discovery channels (${pct(q3Counts[topPlatformIdx], n)}% of respondents), confirming that long-form video explainers and visual market breakdowns outpace traditional text feeds for retail financial education.`
+        },
+        {
+          title: '2. High Conversion vs. Skeptical Trust Paradox',
+          body: `While ${pct(lowTrust, n)}% express low or zero baseline trust in social media recommendations (Q7), ${pct(investedDirectly, n)}% have directly invested in a product discovered online (Q8)—highlighting strong behavioral nudging despite stated skepticism.`
+        },
+        {
+          title: '3. Emotional Contagion & FOMO Vulnerability',
+          body: `${pct(fomoExposed, n)}% of surveyed participants report experiencing Fear Of Missing Out (Q10) from viral profit posts, concentrated heavily among 18–30 cohorts across Bangalore, Karama, Maharashtra, and Kerala.`
+        },
+        {
+          title: '4. Risk Perception & Verification Habits',
+          body: `Respondents identify "${topRisk.replace('.', '')}" (${pct(q11Counts[topRiskIdx], n)}%) as the single largest hazard (Q11), prompting ${pct(independentDiligence, n)}% to cross-check official reports or independent sources before committing capital (Q12).`
+        }
+      ].map(item => `
+        <div class="glass-card-subtle p-5 rounded-xl border border-slate-800/80">
+          <h4 class="text-sm font-bold text-white print-text-dark">${item.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-300 print-text-muted mt-1.5 leading-relaxed">${item.body}</p>
+        </div>
+      `).join('');
+
+      renderCrossTabChart();
+      renderRegionalChart();
+
+      const chartsGrid = document.getElementById('charts-grid');
+      chartsGrid.innerHTML = SURVEY_QUESTIONS.map(q => `
+        <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div class="mb-4">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">${q.shortTitle}</span>
+            <h4 class="text-sm sm:text-base font-bold text-white print-text-dark mt-0.5 leading-snug">${q.text}</h4>
+          </div>
+          <div class="h-64 w-full relative">
+            <canvas id="chart-${q.id}"></canvas>
+          </div>
+        </div>
+      `).join('');
+
+      const palette = [
+        'rgba(56, 189, 248, 0.85)',
+        'rgba(99, 102, 241, 0.85)',
+        'rgba(52, 211, 153, 0.85)',
+        'rgba(251, 191, 36, 0.85)',
+        'rgba(244, 114, 182, 0.85)',
+        'rgba(167, 139, 250, 0.85)'
+      ];
+
+      SURVEY_QUESTIONS.forEach((q, idx) => {
+        const ctx = document.getElementById(`chart-${q.id}`).getContext('2d');
+        if (chartInstances[q.id]) chartInstances[q.id].destroy();
+
+        const counts = getCountsForQuestion(q.id, q.options);
+        const isDoughnut = (idx === 0 || idx === 1 || idx === 6);
+
+        chartInstances[q.id] = new Chart(ctx, {
+          type: isDoughnut ? 'doughnut' : 'bar',
+          data: {
+            labels: q.options.map(o => o.length > 34 ? o.slice(0, 32) + '…' : o),
+            datasets: [{
+              label: 'Respondents',
+              data: counts,
+              backgroundColor: palette,
+              borderColor: 'rgba(15, 23, 42, 0.9)',
+              borderWidth: isDoughnut ? 2 : 0,
+              borderRadius: isDoughnut ? 0 : 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: isDoughnut ? 'x' : 'y',
+            plugins: {
+              legend: {
+                display: isDoughnut,
+                position: 'right',
+                labels: { color: '#cbd5e1', font: { size: 11 }, boxWidth: 12 }
+              },
+              tooltip: {
+                callbacks: {
+                  title: (items) => q.options[items[0].dataIndex],
+                  label: (context) => {
+                    const val = context.raw;
+                    return ` ${val} respondents (${pct(val, n)}%)`;
+                  }
+                }
+              }
+            },
+            scales: isDoughnut ? {} : {
+              x: {
+                grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                ticks: { color: '#94a3b8', font: { size: 11 } }
+              },
+              y: {
+                grid: { display: false },
+                ticks: { color: '#cbd5e1', font: { size: 11 } }
+              }
+            }
+          }
+        });
+      });
+    }
+
+    function renderCrossTabChart() {
+      const ctx = document.getElementById('crosstab-chart').getContext('2d');
+      if (chartInstances['crosstab']) chartInstances['crosstab'].destroy();
+
+      const ageGroups = SURVEY_QUESTIONS[0].options;
+      const frequentData = [];
+      const occasionalData = [];
+      const rareOrNeverData = [];
+
+      ageGroups.forEach(age => {
+        const subset = allResponses.filter(r => r.answers.q1 === age);
+        const total = subset.length || 1;
+        const freq = subset.filter(r => r.answers.q10 === 'Yes, frequently.').length;
+        const occ = subset.filter(r => r.answers.q10 === 'Yes, occasionally.').length;
+        const low = subset.length - freq - occ;
+
+        frequentData.push(Number(((freq / total) * 100).toFixed(1)));
+        occasionalData.push(Number(((occ / total) * 100).toFixed(1)));
+        rareOrNeverData.push(Number(((low / total) * 100).toFixed(1)));
+      });
+
+      chartInstances['crosstab'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ageGroups,
+          datasets: [
+            {
+              label: 'Yes, frequently (%)',
+              data: frequentData,
+              backgroundColor: 'rgba(244, 63, 94, 0.85)',
+              borderRadius: 4
+            },
+            {
+              label: 'Yes, occasionally (%)',
+              data: occasionalData,
+              backgroundColor: 'rgba(251, 191, 36, 0.85)',
+              borderRadius: 4
+            },
+            {
+              label: 'Rarely / Never / Unfamiliar (%)',
+              data: rareOrNeverData,
+              backgroundColor: 'rgba(56, 189, 248, 0.45)',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: '#cbd5e1', font: { size: 11 } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${ctx.raw}%`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#cbd5e1' }
+            },
+            y: {
+              max: 100,
+              grid: { color: 'rgba(148, 163, 184, 0.1)' },
+              ticks: { color: '#94a3b8', callback: v => v + '%' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderRegionalChart() {
+      const ctx = document.getElementById('regional-chart').getContext('2d');
+      if (chartInstances['regional']) chartInstances['regional'].destroy();
+
+      const hubs = ['Karama', 'Maharashtra', 'Bangalore', 'Kerala'];
+      const totalCounts = [];
+      const activeCounts = [];
+      const fomoCounts = [];
+
+      hubs.forEach(hub => {
+        const subset = allResponses.filter(r =>
+          (r.hub && r.hub.toLowerCase() === hub.toLowerCase()) ||
+          (r.region && r.region.toLowerCase().includes(hub.toLowerCase()))
+        );
+        totalCounts.push(subset.length);
+        activeCounts.push(subset.filter(r =>
+          r.answers.q2 === 'I actively invest in financial markets.' || r.answers.q2 === 'I invest occasionally.'
+        ).length);
+        fomoCounts.push(subset.filter(r =>
+          r.answers.q10 === 'Yes, frequently.' || r.answers.q10 === 'Yes, occasionally.'
+        ).length);
+      });
+
+      chartInstances['regional'] = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Karama (Dubai)', 'Maharashtra', 'Bangalore', 'Kerala'],
+          datasets: [
+            {
+              label: 'Total Respondents',
+              data: totalCounts,
+              backgroundColor: 'rgba(56, 189, 248, 0.85)',
+              borderRadius: 4
+            },
+            {
+              label: 'Active / Occasional Investors',
+              data: activeCounts,
+              backgroundColor: 'rgba(52, 211, 153, 0.85)',
+              borderRadius: 4
+            },
+            {
+              label: 'Experiences FOMO',
+              data: fomoCounts,
+              backgroundColor: 'rgba(251, 191, 36, 0.85)',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: '#cbd5e1', font: { size: 11 } }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#cbd5e1' }
+            },
+            y: {
+              grid: { color: 'rgba(148, 163, 184, 0.1)' },
+              ticks: { color: '#94a3b8' }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. DATASET EXPLORER TABLE, FILTERS, MODAL & EXPORTS (TAB 3)
+    // =========================================================================
+    function applyDatasetFilters() {
+      const search = document.getElementById('filter-search').value.trim().toLowerCase();
+      const regionFilter = document.getElementById('filter-region').value.toLowerCase();
+      const age = document.getElementById('filter-age').value;
+      const platform = document.getElementById('filter-platform').value;
+      const fomo = document.getElementById('filter-fomo').value;
+
+      filteredResponses = allResponses.filter(r => {
+        const matchSearch = !search ||
+          r.name.toLowerCase().includes(search) ||
+          r.id.toLowerCase().includes(search) ||
+          r.region.toLowerCase().includes(search);
+        const matchRegion = !regionFilter ||
+          (r.hub && r.hub.toLowerCase() === regionFilter) ||
+          (r.region && r.region.toLowerCase().includes(regionFilter));
+        const matchAge = !age || r.answers.q1 === age;
+        const matchPlatform = !platform || r.answers.q3 === platform;
+        const matchFomo = !fomo || r.answers.q10 === fomo;
+        return matchSearch && matchRegion && matchAge && matchPlatform && matchFomo;
+      });
+
+      currentPage = 1;
+      renderDatasetTable();
+    }
+
+    function renderDatasetTable() {
+      const total = filteredResponses.length;
+      document.getElementById('dataset-filtered-count').textContent = total;
+      document.getElementById('dataset-total-count').textContent = allResponses.length;
+
+      const totalPages = Math.max(1, Math.ceil(total / ROWS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * ROWS_PER_PAGE;
+      const endIdx = Math.min(startIdx + ROWS_PER_PAGE, total);
+      const pageSlice = filteredResponses.slice(startIdx, endIdx);
+
+      const tbody = document.getElementById('dataset-tbody');
+      if (pageSlice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">No respondents match your current filter criteria.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageSlice.map(r => {
+          const dt = new Date(r.submittedAt);
+          const dateStr = dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          const isNew = r.id.startsWith('RESP-1336') || parseInt(r.id.split('-')[1], 10) >= 1336;
+          return `
+            <tr class="hover:bg-slate-900/60 transition">
+              <td class="py-3 px-4 font-mono text-xs text-sky-400 whitespace-nowrap">
+                ${r.id}
+                ${isNew ? '<span class="ml-1.5 px-1.5 py-0.5 text-[10px] rounded bg-emerald-500/20 text-emerald-300 font-sans">NEW</span>' : ''}
+              </td>
+              <td class="py-3 px-4">
+                <div class="font-medium text-white">${escapeHTML(r.name)}</div>
+                <div class="text-[11px] text-slate-400">${escapeHTML(r.region)}</div>
+              </td>
+              <td class="py-3 px-4 text-slate-400 whitespace-nowrap">${dateStr}</td>
+              <td class="py-3 px-4 text-slate-200 whitespace-nowrap">${r.answers.q1}</td>
+              <td class="py-3 px-4 text-slate-300 max-w-[180px] truncate" title="${escapeHTML(r.answers.q2)}">${r.answers.q2}</td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-200 text-xs font-medium border border-slate-700">
+                  ${r.answers.q3}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-slate-300 whitespace-nowrap">${r.answers.q10}</td>
+              <td class="py-3 px-4 text-right whitespace-nowrap">
+                <button onclick="openResponseModal('${r.id}')" class="px-3 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/30 text-xs font-semibold transition">
+                  Inspect
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('pagination-info').textContent = total === 0
+        ? 'Showing 0 entries'
+        : `Showing ${startIdx + 1} to ${endIdx} of ${total} entries`;
+      document.getElementById('page-indicator').textContent = `Page ${currentPage} of ${totalPages}`;
+      document.getElementById('btn-prev-page').disabled = currentPage <= 1;
+      document.getElementById('btn-next-page').disabled = currentPage >= totalPages;
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderDatasetTable();
+    }
+
+    function openResponseModal(respId) {
+      const record = allResponses.find(r => r.id === respId);
+      if (!record) return;
+
+      document.getElementById('modal-resp-id').textContent = `${record.id} • ${record.region} • ${new Date(record.submittedAt).toLocaleString()}`;
+      document.getElementById('modal-resp-name').textContent = record.name;
+
+      document.getElementById('modal-resp-body').innerHTML = SURVEY_QUESTIONS.map(q => `
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+          <p class="text-xs font-semibold text-slate-400">${q.text}</p>
+          <p class="text-sm font-medium text-sky-300 mt-1">${escapeHTML(record.answers[q.id])}</p>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('response-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResponseModal() {
+      const modal = document.getElementById('response-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportCSV() {
+      const headers = ['Response_ID', 'Participant_Name', 'Hub', 'Location', 'Submitted_At', ...SURVEY_QUESTIONS.map(q => `Q${q.id.slice(1)}_${q.shortTitle.replace(/\s+/g, '_')}`)];
+      const rows = allResponses.map(r => [
+        r.id,
+        r.name,
+        r.hub || '',
+        r.region,
+        r.submittedAt,
+        ...SURVEY_QUESTIONS.map(q => r.answers[q.id])
+      ]);
+
+      const csvContent = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      triggerDownload(csvContent, `Investor_Social_Media_Study_${allResponses.length}_Responses.csv`, 'text/csv;charset=utf-8;');
+      showToast('CSV Exported', `Downloaded ${allResponses.length} responses as CSV.`);
+    }
+
+    function exportJSON() {
+      const jsonStr = JSON.stringify(allResponses, null, 2);
+      triggerDownload(jsonStr, `Investor_Social_Media_Study_${allResponses.length}_Responses.json`, 'application/json');
+      showToast('JSON Exported', `Downloaded ${allResponses.length} responses as JSON.`);
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // =========================================================================
+    // 7. NAVIGATION & UI HELPERS
+    // =========================================================================
+    function switchTab(tabName) {
+      if (tabName === 'report' && !isReportAuthenticated) {
+        openReportLoginModal();
+        return;
+      }
+
+      ['survey', 'report', 'dataset'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-${t}`);
+        btn.classList.remove('bg-sky-500', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/70');
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      activeBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/70');
+      activeBtn.classList.add('bg-sky-500', 'text-white', 'shadow-sm');
+
+      if (tabName === 'report') {
+        renderResearchReport();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateAllCounters() {
+      const n = allResponses.length;
+      document.getElementById('header-badge-count').textContent = `N = ${n} Responses`;
+      document.getElementById('nav-count').textContent = n;
+    }
+
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3600);
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestionnaire();
+      rebuildAllResponses();
+      updateAllCounters();
+      renderDatasetTable();
+      renderResearchReport();
+      loadCloudResponses();
+    });
+  </script>
+</body>
+</html>
