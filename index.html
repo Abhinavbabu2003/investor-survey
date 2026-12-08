@@ -493,6 +493,45 @@
     </div>
   </div>
 
+  <!-- Login Modal for Accessing the Research Report -->
+  <div id="report-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4 no-print">
+    <div class="glass-card max-w-sm w-full rounded-2xl overflow-hidden shadow-2xl border border-sky-500/30 p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/30 text-sky-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <h3 class="text-base font-display font-bold text-white">Researcher Login</h3>
+            <p class="text-[11px] text-slate-400">Authorized access required for report</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeReportLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="report-login-form" onsubmit="handleReportLogin(event)" class="space-y-4">
+        <div>
+          <label for="report-username" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Login ID</label>
+          <input type="text" id="report-username" required autocomplete="username"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition" />
+        </div>
+        <div>
+          <label for="report-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Password</label>
+          <input type="password" id="report-password" required autocomplete="current-password"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition" />
+        </div>
+        <p id="report-login-error" class="hidden text-xs text-rose-400 bg-rose-950/40 border border-rose-500/30 rounded-lg px-3 py-2">
+          Invalid login ID or password. Please try again.
+        </p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-sky-500/25 transition">
+          Unlock Research Report →
+        </button>
+      </form>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. EXACT SURVEY QUESTIONS & OPTIONS
@@ -751,7 +790,7 @@
     // =========================================================================
     // 3. APPLICATION STATE & GOOGLE SHEETS CLOUD SYNC INITIALIZATION
     // =========================================================================
-    const GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbx31_WhepMcnmdSQrREWjS5C4rLTHMnPDnAxDRyYU7NByuXDLfu-ADotim62dRl5RrFKA/exec';
+    const GOOGLE_SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbx-OmFS8RgGUsn_E1_STu4Zn93E3hljfjVXkdcMiuiDuh2vHmfE6n_l0nf8VbGvZg5AZA/exec';
     const STORAGE_KEY = 'investor_social_media_study_v2';
     const BASE_DATASET = generateRealisticDataset(335);
     let userSubmissions = [];
@@ -768,6 +807,39 @@
     let currentPage = 1;
     const ROWS_PER_PAGE = 15;
     const chartInstances = {};
+    let isReportAuthenticated = sessionStorage.getItem('investor_report_auth') === 'true';
+
+    function openReportLoginModal() {
+      document.getElementById('report-login-error').classList.add('hidden');
+      document.getElementById('report-username').value = '';
+      document.getElementById('report-password').value = '';
+      const modal = document.getElementById('report-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('report-username').focus(), 50);
+    }
+
+    function closeReportLoginModal() {
+      const modal = document.getElementById('report-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleReportLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('report-username').value.trim();
+      const pass = document.getElementById('report-password').value;
+
+      if (user === 'archana' && pass === 'archana') {
+        isReportAuthenticated = true;
+        sessionStorage.setItem('investor_report_auth', 'true');
+        closeReportLoginModal();
+        showToast('Access Granted', 'Welcome, Archana. Research Report unlocked.');
+        switchTab('report');
+      } else {
+        document.getElementById('report-login-error').classList.remove('hidden');
+      }
+    }
 
     function rebuildAllResponses() {
       const seenIds = new Set();
@@ -802,18 +874,23 @@
 
     async function syncSubmissionToCloud(entry) {
       if (!GOOGLE_SHEETS_API_URL) return false;
+      const url = `${GOOGLE_SHEETS_API_URL}?action=add&payload=${encodeURIComponent(JSON.stringify(entry))}`;
       try {
-        await fetch(GOOGLE_SHEETS_API_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(entry)
-        });
-        return true;
+        const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+        if (res.ok) {
+          const result = await res.json();
+          if (result && result.status === 'saved') return true;
+        }
       } catch (err) {
-        console.warn('Cloud sync post failed:', err);
-        return false;
+        // Fallback: fire no-cors GET request so Google Apps Script still executes doGet(e)
+        try {
+          await fetch(url, { method: 'GET', mode: 'no-cors' });
+          return true;
+        } catch (e2) {
+          console.warn('Cloud sync failed:', e2);
+        }
       }
+      return false;
     }
 
     // =========================================================================
@@ -1479,6 +1556,11 @@
     // 7. NAVIGATION & UI HELPERS
     // =========================================================================
     function switchTab(tabName) {
+      if (tabName === 'report' && !isReportAuthenticated) {
+        openReportLoginModal();
+        return;
+      }
+
       ['survey', 'report', 'dataset'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
         const btn = document.getElementById(`nav-${t}`);
